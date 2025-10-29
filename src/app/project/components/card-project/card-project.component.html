@@ -1,0 +1,10 @@
+<div class="card bg-base-100 card-md border border-green-200 shadow-lg">
+    <div class="card-body">
+        <h2 class="card-title">{{ project().title }}</h2>
+        <p>{{ project().description | slice:0:100}}</p>
+        <div class="justify-end card-actions">
+            <button class="btn btn-outline btn-secondary" [routerLink]="['/projects', project().id]">Edit Project</button>
+            <button class="btn btn-primary text-white" [routerLink]="['/board', project().id]">Ir</button>
+        </div>
+    </div>
+</div>

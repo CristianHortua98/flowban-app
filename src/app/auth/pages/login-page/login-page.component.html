@@ -1,0 +1,52 @@
+<div class="flex items-center justify-center min-h-screen bg-gray-200">
+    <div class="flex h-[500px] w-full max-w-sm mx-auto overflow-hidden bg-white rounded-lg shadow-lg lg:max-w-4xl">
+        <div class="hidden bg-cover lg:block lg:w-1/2" style="background-image: url('https://images.unsplash.com/photo-1606660265514-358ebbadc80d?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=1575&q=80');"></div>
+
+        <div class="flex flex-col justify-center w-full px-6 py-8 md:px-8 lg:w-1/2">
+
+            <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+                <div class="flex justify-center mx-auto">
+                    <img class="w-auto h-7 sm:h-8" src="./assets/images/kanban.png" alt="">
+                </div>
+
+                <p class="mt-3 text-xl text-center">
+                    Welcome FlowBanApp!
+                </p>
+
+                <div class="mt-4">
+                    <label class="input w-full">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6.578 15.482c-1.415.842-5.125 2.562-2.865 4.715C4.816 21.248 6.045 22 7.59 22h8.818c1.546 0 2.775-.752 3.878-1.803c2.26-2.153-1.45-3.873-2.865-4.715a10.66 10.66 0 0 0-10.844 0M16.5 6.5a4.5 4.5 0 1 1-9 0a4.5 4.5 0 0 1 9 0" color="currentColor"/></svg>
+                        <input type="text" placeholder="Username" formControlName="username"/>
+                    </label>
+                </div>
+
+                <div class="mt-4">
+                    <label class="input w-full">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" color="currentColor"><path d="M14.491 15.5h.009m-5 0h.009m-5.241 3.345c.225 1.67 1.608 2.979 3.292 3.056c1.416.065 2.855.099 4.44.099s3.024-.034 4.44-.1c1.684-.076 3.067-1.385 3.292-3.055c.147-1.09.268-2.207.268-3.345s-.121-2.255-.268-3.345c-.225-1.67-1.608-2.979-3.292-3.056A95 95 0 0 0 12 9c-1.585 0-3.024.034-4.44.1c-1.684.076-3.067 1.385-3.292 3.055C4.12 13.245 4 14.362 4 15.5s.121 2.255.268 3.345"/><path d="M7.5 9V6.5a4.5 4.5 0 0 1 9 0V9"/></g></svg>
+                        <input type="password" placeholder="Password" formControlName="password"/>
+                    </label>
+                </div>
+
+                <div class="mt-6">
+                    <button type="submit" class="w-full btn btn-success text-white">
+                        Sign In
+                    </button>
+                </div>
+
+                <div class="mt-4">
+                    <a type="button" class="w-full btn btn-outline btn-secondary" routerLink="/auth/register">Sign up</a>
+                </div>
+            </form>
+            
+        
+        </div>
+    </div>
+</div>
+
+@if(hasError()){
+    <div class="toast toast-top toast-end">
+        <div class="alert alert-error">
+            <span>{{ errorMessage() }}</span>
+        </div>
+    </div>
+}

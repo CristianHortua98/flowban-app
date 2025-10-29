@@ -1,0 +1,5 @@
+@if (user().is_active === 1) {
+    <div class="badge badge-primary badge-xs" (click)="onChangeStatus(user())"></div>
+}@else {
+    <div class="badge badge-error badge-xs" (click)="onChangeStatus(user())"></div>
+}

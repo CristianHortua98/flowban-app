@@ -1,0 +1,43 @@
+<div class="overflow-x-auto rounded-box border border-base-content/5 bg-base-100">
+  <table class="table">
+    <!-- head -->
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Fullname</th>
+        <th>Document</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Active</th>
+        <th>Roles</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (user of users(); track user.id) {
+
+        <tr>
+          <td>{{ user.id }}</td>
+          <td>{{ user.fullname }}</td>
+          <td>{{ user.num_document }}</td>
+          <td>{{ user.username }}</td>
+          <td>{{ user.email }}</td>
+          <td>
+            <user-button-status [user]="user" (changeStatusUser)="emitUserStatusChange($event)"></user-button-status>
+          </td>
+          <td>
+            @for (rol of user.roles; track rol.id) {
+              <div class="badge badge-sm badge-outline badge-info m-1">{{ rol.name_rol }}</div>
+            }
+          </td>
+          <td>
+            <button class="btn btn-square btn-warning text-white btn-sm" [routerLink]="['/users/profile', user.id]">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M14 20v-1.25q0-.4.163-.763t.437-.637l4.925-4.925q.225-.225.5-.325t.55-.1q.3 0 .575.113t.5.337l.925.925q.2.225.313.5t.112.55t-.1.563t-.325.512l-4.925 4.925q-.275.275-.637.425t-.763.15H15q-.425 0-.712-.288T14 20M4 19v-1.8q0-.85.438-1.562T5.6 14.55q1.55-.775 3.15-1.162T12 13q.925 0 1.825.113t1.8.362l-2.75 2.75q-.425.425-.65.975T12 18.35V20H5q-.425 0-.712-.288T4 19m16.575-3.6l.925-.975l-.925-.925l-.95.95zM12 12q-1.65 0-2.825-1.175T8 8t1.175-2.825T12 4t2.825 1.175T16 8t-1.175 2.825T12 12"/></svg>
+            </button>
+          </td>
+        </tr>
+      }
+
+    </tbody>
+  </table>
+</div>

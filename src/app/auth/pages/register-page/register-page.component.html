@@ -1,0 +1,127 @@
+<div class="flex h-screen justify-center items-center">
+    <div class="card bg-base-100 shadow-md h-auto">
+        <div class="card-body">
+            <div class="flex justify-center">
+                <img src="./assets/images/register.png" class="w-30" alt="Image Register">
+            </div>
+            <hr class="border border-gray-100">
+            <h2 class="card-title text-2xl font-bold mb-2 text-secondary justify-center">Register User</h2>
+            <form [formGroup]="userForm" (ngSubmit)="saveUser()">
+                <div class="col-span-4 md:col-span-3 mb-2">
+                    <div class="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-1 gap-2">
+                        <div>
+                            <label class="input w-full" [class.border-red-500]="userForm.get('fullname')?.invalid && userForm.get('fullname')?.touched">
+                                <span class="label">Fullname</span>
+                                <input type="text" placeholder="Fullname" formControlName="fullname"/>
+                            </label>
+                            @if (userForm.get('fullname')?.errors?.['required'] && userForm.get('fullname')?.touched) {
+                                <p class="text-error">* Fullname is required.</p>
+                            }
+                            @if (userForm.get('fullname')?.errors?.['minlength'] && userForm.get('fullname')?.touched) {
+                                <p class="text-error">* Fullname requires a minimum of {{ userForm.get('fullname')?.errors?.['minlength']['requiredLength'] }} characters.</p>
+                            }
+                            @if (userForm.get('fullname')?.errors?.['maxlength'] && userForm.get('fullname')?.touched) {
+                                <p class="text-error">* Fullname requires a maximum of {{ userForm.get('fullname')?.errors?.['maxlength']['requiredLength'] }} characters.</p>
+                            }
+                        </div>
+                        <div>
+                            <label class="input w-full" [class.border-red-500]="userForm.get('num_document')?.invalid && userForm.get('num_document')?.touched">
+                                <span class="label">Number Document</span>
+                                <input type="number" placeholder="Number Document" formControlName="num_document"/>
+                            </label>
+                            @if (userForm.get('num_document')?.errors?.['required'] && userForm.get('num_document')?.touched) {
+                                <p class="text-error">* Number Document is required.</p>
+                            }
+                            @if (userForm.get('num_document')?.errors?.['min'] && userForm.get('num_document')?.touched) {
+                                <p class="text-error">* Number Document minimum of {{ userForm.get('num_document')?.errors?.['min']['min'] }}.</p>
+                            }
+                            @if (userForm.get('num_document')?.errors?.['max'] && userForm.get('num_document')?.touched) {
+                                <p class="text-error">* Number Document maximum of {{ userForm.get('num_document')?.errors?.['max']['max'] }}.</p>
+                            }
+                        </div>
+                        <div>
+                            <label class="input w-full" [class.border-red-500]="userForm.get('email')?.invalid && userForm.get('email')?.touched">
+                                <span class="label">Email</span>
+                                <input type="email" placeholder="Email" formControlName="email"/>
+                            </label>
+                            @if (userForm.get('email')?.errors?.['required'] && userForm.get('email')?.touched) {
+                                <p class="text-error">* Email is required.</p>
+                            }
+                            @if (userForm.get('email')?.errors?.['email'] && userForm.get('email')?.touched) {
+                                <p class="text-error">* Invalid Email format.</p>
+                            }
+                        </div>
+                        <div>
+                            <label class="input w-full" [class.border-red-500]="userForm.get('username')?.invalid && userForm.get('username')?.touched">
+                                <span class="label">Username</span>
+                                <input type="text" placeholder="Username" formControlName="username"/>
+                            </label>
+                            @if (userForm.get('username')?.errors?.['userExist'] && userForm.get('username')?.touched) {
+                                <p class="text-error">* Username is exists.</p>
+                            }
+                            @if (userForm.get('username')?.errors?.['required'] && userForm.get('username')?.touched) {
+                                <p class="text-error">* Username is required.</p>
+                            }
+                            @if (userForm.get('username')?.errors?.['minlength'] && userForm.get('username')?.touched) {
+                                <p class="text-error">* Username requires a minimum of {{ userForm.get('username')?.errors?.['minlength']['requiredLength'] }} characters.</p>
+                            }
+                            @if (userForm.get('username')?.errors?.['maxlength'] && userForm.get('username')?.touched) {
+                                <p class="text-error">* Username requires a maximum of {{ userForm.get('username')?.errors?.['maxlength']['requiredLength'] }} characters.</p>
+                            }
+                        </div>
+                        <div>
+                            <label class="input w-full" [class.border-red-500]="userForm.get('password')?.invalid && userForm.get('password')?.touched">
+                                <span class="label">Password</span>
+                                <input type="password" placeholder="Password" formControlName="password"/>
+                            </label>
+                            @if (userForm.get('password')?.errors?.['required'] && userForm.get('password')?.touched) {
+                                <p class="text-error">* Password is required.</p>
+                            }
+                            @if (userForm.get('password')?.errors?.['minlength'] && userForm.get('password')?.touched) {
+                                <p class="text-error">* Password requires a minimum of {{ userForm.get('password')?.errors?.['minlength']['requiredLength'] }} characters.</p>
+                            }
+                            @if (userForm.get('password')?.errors?.['maxlength'] && userForm.get('password')?.touched) {
+                                <p class="text-error">* Password requires a maximum of {{ userForm.get('password')?.errors?.['maxlength']['requiredLength'] }} characters.</p>
+                            }
+                            @if (userForm.get('password')?.errors?.['pattern'] && userForm.get('password')?.touched) {
+                                <p class="text-error">* Password must contain at least one uppercase letter, one lowercase letter and a number or symbol. It must not begin with a period (.) or a line break..</p>
+                            }
+                        </div>
+                        <div>
+                            <label class="input w-full" [class.border-red-500]="userForm.get('password2')?.invalid && userForm.get('password2')?.touched">
+                                <span class="label">Confirm Password</span>
+                                <input type="password" placeholder="Confirm Password" formControlName="password2"/>
+                            </label>
+                            @if (userForm.get('password2')?.errors?.['notEquals'] && userForm.get('password2')?.touched) {
+                                <p class="text-error">* Confirm Passwords do not match.</p>
+                            }
+                            @if (userForm.get('password2')?.errors?.['required'] && userForm.get('password2')?.touched) {
+                                <p class="text-error">* Confirm Password is required.</p>
+                            }
+                            @if (userForm.get('password2')?.errors?.['minlength'] && userForm.get('password2')?.touched) {
+                                <p class="text-error">* Confirm Password requires a minimum of {{ userForm.get('password2')?.errors?.['minlength']['requiredLength'] }} characters.</p>
+                            }
+                            @if (userForm.get('password2')?.errors?.['maxlength'] && userForm.get('password2')?.touched) {
+                                <p class="text-error">* Confirm Password requires a maximum of {{ userForm.get('password2')?.errors?.['maxlength']['requiredLength'] }} characters.</p>
+                            }
+                            @if (userForm.get('password2')?.errors?.['pattern'] && userForm.get('password2')?.touched) {
+                                <p class="text-error">* Confirm Password must contain at least one uppercase letter, one lowercase letter and a number or symbol. It must not begin with a period (.) or a line break..</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <button class="btn btn-primary text-white">Register</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="toast toast-end">
+    <button class="btn btn-circle btn-success text-white btn-xl hover:scale-125" routerLink="/auth/login" title="Login">
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M11.98 20v-1h6.405q.23 0 .423-.192t.192-.424V5.616q0-.231-.192-.424T18.384 5h-6.403V4h6.404q.69 0 1.152.463T20 5.616v12.769q0 .69-.463 1.153T18.385 20zm-.71-4.461l-.703-.72l2.32-2.319H4.019v-1h8.868l-2.32-2.32l.702-.718L14.808 12z"/>
+        </svg>
+    </button>
+</div>

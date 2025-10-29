@@ -1,0 +1,87 @@
+<div class="w-screen max-w-none navbar bg-base-100 shadow-md">
+  <div class="navbar-start">
+    <div class="dropdown">
+      <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" /> </svg>
+      </div>
+      <ul
+        tabindex="0"
+        class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
+        <li><a>Item Hi</a></li>
+        <li>
+          <a>Parent</a>
+          <ul class="p-2">
+            <li><a>Submenu 1</a></li>
+            <li><a>Submenu 2</a></li>
+          </ul>
+        </li>
+        <li><a>Item 3</a></li>
+      </ul>
+    </div>
+    <a class="btn btn-ghost text-xl" routerLink="/"><img class="w-auto h-7 sm:h-8 object-cover" src="./assets/images/kanban.png" alt="Logo"> FlowBan</a>
+  </div>
+  <div class="navbar-center hidden lg:flex">
+
+    @for (rol of user()?.roles; track rol.id) {
+
+      @if(rol.name_rol == 'admin'){
+
+        <div tabindex="0" role="button" class="btn text-blue-500 m-1" routerLink="/users">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M14 7V5h8v2zm0 4V9h8v2zm0 4v-2h8v2zm-6-1q-1.25 0-2.125-.875T5 11t.875-2.125T8 8t2.125.875T11 11t-.875 2.125T8 14m-6 6v-1.9q0-.525.25-1t.7-.75q1.125-.675 2.388-1.012T8 15t2.663.338t2.387 1.012q.45.275.7.75t.25 1V20zm2.15-2h7.7q-.875-.5-1.85-.75T8 17t-2 .25t-1.85.75M8 12q.425 0 .713-.288T9 11t-.288-.712T8 10t-.712.288T7 11t.288.713T8 12m0 6"/></svg>
+          Users
+        </div>
+
+      }
+
+    }
+
+    <div tabindex="0" role="button" class="btn text-blue-500 m-1" routerLink="/projects">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h6l2 2h8q.825 0 1.413.588T22 8v10q0 .825-.587 1.413T20 20zm0-2h16V8h-8.825l-2-2H4zm0 0V6z"/></svg>
+      Projects
+    </div>
+
+    <!-- <div class="dropdown dropdown-hover">
+        <div tabindex="0" role="button" class="btn text-blue-500 m-1">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h6l2 2h8q.825 0 1.413.588T22 8v10q0 .825-.587 1.413T20 20zm0-2h16V8h-8.825l-2-2H4zm0 0V6z"/></svg>
+          Projects
+        </div>
+        <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
+          @if (projectsResource.hasValue()) {
+            @for (project of projectsResource.value().projects; track project.id) {
+              <li><a class="font-semibold" [routerLink]="['/projects', project.id]">{{ project.title }}</a></li>
+            }
+            @empty {
+              <li><a>Not Projects</a></li>
+            }
+          }
+          <div class="divider"></div>
+          <li><button class="btn btn-secondary btn-sm" [routerLink]="['/projects', 'new']">Add Project</button></li>
+        </ul>
+    </div> -->
+  </div>
+  <div class="navbar-end">
+    <div class="dropdown dropdown-end">
+      <div tabindex="0" role="button" class="btn btn-ghost btn-circle avatar">
+        <div class="avatar avatar-placeholder w-10 rounded-full bg-blue-500">
+            <span class="text-2xl text-white">{{ user()?.fullname?.charAt(0) }}</span>
+        </div>
+      </div>
+      <ul tabindex="0" class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
+        <p class="font-bold text-md text-center mb-4">{{ user()?.fullname }}</p>
+        <!-- <li>
+          <a class="justify-between">
+            Profile
+            <span class="badge">New</span>
+          </a>
+        </li> -->
+        <!-- <li><a>Settings</a></li> -->
+        <li>
+            <button class="btn btn-error btn-sm text-white" (click)="authService.logout()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m16 17l5-5l-5-5m5 5H9m0 9H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>
+                Logout
+            </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

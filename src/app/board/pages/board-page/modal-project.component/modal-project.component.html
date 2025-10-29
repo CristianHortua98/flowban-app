@@ -1,0 +1,26 @@
+<dialog class="modal" [open]="!modalProjectService.hiddenModal()">
+    <div class="modal-box">
+        <form [formGroup]="columnForm" (ngSubmit)="onSaveColumn()">
+
+            <h3 class="text-lg font-bold mb-2">Add Column Project</h3>
+
+            <label class="input w-full" [class.border-red-500]="columnForm.get('title')?.invalid && columnForm.get('title')?.touched">
+                <span class="label">Title Column</span>
+                <input type="text" placeholder="Title" formControlName="title"/>
+            </label>
+            @if (columnForm.get('title')?.errors?.['required'] && columnForm.get('title')?.touched) {
+                <p class="text-error">* Title is required.</p>
+            }
+            @if (columnForm.get('title')?.errors?.['minlength'] && columnForm.get('title')?.touched) {
+                <p class="text-error">* Title requires a minimum of {{ columnForm.get('title')?.errors?.['minlength']['requiredLength'] }} characters.</p>
+            }
+            @if (columnForm.get('title')?.errors?.['maxlength'] && columnForm.get('title')?.touched) {
+                <p class="text-error">* Title requires a maximum of {{ columnForm.get('password')?.errors?.['maxlength']['requiredLength'] }} characters.</p>
+            }
+            <div class="modal-action">
+                <button type="button" class="btn btn-error btn-outline hover:text-white" (click)="onCloseModalProject()">Close</button>
+                <button class="btn btn-success btn-outline hover:text-white">Save</button>
+            </div>
+        </form>
+    </div>
+</dialog>
