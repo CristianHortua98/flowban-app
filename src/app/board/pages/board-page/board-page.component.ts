@@ -1,19 +1,21 @@
-import { CdkDrag } from '@angular/cdk/drag-drop';
-import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
+import { CdkDrag, CdkDropListGroup } from '@angular/cdk/drag-drop';
+import { ChangeDetectionStrategy, Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ProjectService } from '../../../project/services/project.service';
 import { Project } from '../../../project/interfaces/project.interface';
 import { Column, ColumnBoardResponse } from '../../interfaces/column.interface';
-import { ColumnBoardService } from '../../services/column-board.service';
 import { ColumnBoardComponent } from "../../components/column-board/column-board.component";
 import { NotificationService } from '../../../shared/services/notification.service';
 import { ModalProjectService } from '../../services/modal-project.service';
-import { ModalProjectComponent } from "./modal-project.component/modal-project.component";
 import { ColumnForm } from '../../interfaces/column-form.interface';
+import { BoardStateService } from '../../services/board-state.service';
+import { BoardResourceService } from '../../services/board-resource.service';
+import { ModalColumnComponent } from './modal-column.component/modal-column.component';
+import { TaskMovedForm } from '../../interfaces/task-moved-form.interface';
 
 @Component({
   selector: 'app-board-page',
-  imports: [CdkDrag, ColumnBoardComponent, ModalProjectComponent],
+  imports: [CdkDrag, ColumnBoardComponent, ModalColumnComponent, CdkDropListGroup],
   templateUrl: './board-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -22,31 +24,24 @@ export class BoardPageComponent implements OnInit{
   router = inject(Router);
   activatedRoute = inject(ActivatedRoute);
   projectsService = inject(ProjectService);
-  columnBoardService = inject(ColumnBoardService);
   notificationService = inject(NotificationService);
   modalProjectService = inject(ModalProjectService);
+  boardStateService = inject(BoardStateService);
+  boardResourceService = inject(BoardResourceService);
 
+  // columns = signal<Column[]>(null);
   project = signal<Project>(null);
-  columns = signal<Column[]>(null);
+
+  columns = computed(() => this.boardResourceService.columnsResource.value() ?? []);
 
   
   ngOnInit(): void {
     this.activatedRoute.params.subscribe(({id}) => {
       this.loadProject(id);
-      this.loadColumnsProject(id);
+      this.boardResourceService.idProject.set(id);
     })
   }
 
-
-  loadColumnsProject(idProject: number){
-
-    this.columnBoardService.getColumnsProject(idProject).subscribe({
-      next: (resp) => {
-        this.columns.set(resp);
-      }
-    })
-
-  }
 
   loadProject(idProject: number){
 
@@ -55,6 +50,7 @@ export class BoardPageComponent implements OnInit{
         this.project.set(resp);
       },
       error: (err) => {
+        this.notificationService.error('Project not found');
         this.router.navigateByUrl('/');
       }
     })
@@ -63,28 +59,27 @@ export class BoardPageComponent implements OnInit{
 
   onDeleteColumn(column: Column){
 
-    this.columnBoardService.deleteColumn(column.id).subscribe({
-      next: (resp) => {
+    this.boardStateService.deleteColumn(column.id).subscribe({
+      next: () => {
         this.notificationService.success(`Column: ${column.title} Deleted!`);
-        this.loadColumnsProject(column.project.id);
+        this.boardResourceService.reload();
       },
       error: (err) => {
-        this.notificationService.error(`The Column could not be deleted.`);
+        this.notificationService.error(err.error?.message || 'Error deleting column');
       }
     })
 
-    
   }
 
   onSaveColumnProject(columnForm: ColumnForm){
 
-    this.columnBoardService.addColumnProject(columnForm).subscribe({
-      next: (resp) => {
+    this.boardStateService.addColumn(columnForm).subscribe({
+      next: () => {
         this.notificationService.success(`Column: ${columnForm.title} created!`);
-        this.loadColumnsProject(columnForm.id_project);
+        this.boardResourceService.reload();
       },
       error: (err) => {
-        this.notificationService.error(`The Column could not be created.`);
+        this.notificationService.error(err.error?.message || 'The Column could not be created.');
       }
     })
 
@@ -92,6 +87,21 @@ export class BoardPageComponent implements OnInit{
 
   onOpenModalProject(){
     this.modalProjectService.openModal();
+  }
+
+  onMovedTask(taskMovedForm: TaskMovedForm){
+
+    const { id_task, id_column } = taskMovedForm;
+
+    this.boardStateService.movedTask(id_task, taskMovedForm).subscribe({
+      next: () => {
+        this.boardResourceService.reload();
+      },
+      error: (err) => {
+        this.notificationService.error(err.error.message || 'Task not moved');
+      }
+    })
+
   }
 
 

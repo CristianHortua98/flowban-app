@@ -20,15 +20,15 @@ export class ColumnBoardService{
 
   }
 
-  deleteColumn(idColumn: number){
+  deleteColumn(idColumn: number): Observable<Column>{
 
-    return this.http.delete(`${baseUrl}/projects/columns/${idColumn}`);
+    return this.http.delete<Column>(`${baseUrl}/projects/columns/${idColumn}`);
 
   }
 
-  addColumnProject(columnForm: ColumnForm){
+  addColumnProject(columnForm: ColumnForm): Observable<Column>{
 
-    return this.http.post(`${baseUrl}/projects/columns`, columnForm);
+    return this.http.post<Column>(`${baseUrl}/projects/columns`, columnForm);
 
   }
 

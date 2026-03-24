@@ -1,4 +1,9 @@
-<div class="flex-shrink-0 w-[300px] h-full overflow-visible rounded-2xl m-2 shadow-md bg-white">
+<div class="flex-shrink-0 w-[300px] overflow-visible rounded-2xl m-2 shadow-md bg-white"
+    cdkDropList
+    [id]="column().id.toString()"
+    [cdkDropListData]="column().tasks"
+    (cdkDropListDropped)="drop($event)"
+    >
     <div class="p-3 flex flex-col h-full">
         <div class="flex justify-between">
             <h4 class="text-2xl font-bold">
@@ -15,32 +20,11 @@
                 </ul>
             </div>
         </div>
-        <div class="mt-3 overflow-y-auto h-[calc(100%-60px)]">
-            @for (task of tasks(); track task.id) {
-                <div class="card card-border rounded-md shadow-lg bg-base-100 mb-2">
-                    <div class="card-body">
-                        <h2 class="card-title">{{ task.title }}</h2>
-                    </div>
-                </div>
+        <div class="mt-3">
+            <board-task-form [column]="column()"></board-task-form>
+            @for (task of column().tasks; track task.id) {
+                <board-task-item [task]="task"></board-task-item>
             }
-            <!-- <div class="card card-border rounded-md shadow-lg bg-base-100 mb-2">
-                <div class="card-body">
-                    <h2 class="card-title">Card Title</h2>
-                    <p>A card component has a figure, a body part, and inside body there are title and actions parts</p>
-                </div>
-            </div>
-            <div class="card card-border rounded-md shadow-lg bg-base-100 mb-2">
-                <div class="card-body">
-                    <h2 class="card-title">Card Title</h2>
-                    <p>A card component has a figure, a body part, and inside body there are title and actions parts</p>
-                </div>
-            </div>
-            <div class="card card-border rounded-md shadow-lg bg-base-100 mb-2">
-                <div class="card-body">
-                    <h2 class="card-title">Card Title</h2>
-                    <p>A card component has a figure, a body part, and inside body there are title and actions parts</p>
-                </div>
-            </div> -->
         </div>
     </div>
 </div>
