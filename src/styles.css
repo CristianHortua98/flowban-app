@@ -2,3 +2,19 @@
 @plugin "daisyui" {
    themes: emerald --default;
 }
+
+.cdk-drag-placeholder{
+   opacity: 0;
+}
+
+.cdk-drag-preview > div{
+   @apply bg-green-200 shadow-md;
+}
+
+.cdk-drop-list-receiving{
+   border: 1px solid #66cc8a;
+}
+
+.cdk-drop-list-dragging .cdk-drag {
+   transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}

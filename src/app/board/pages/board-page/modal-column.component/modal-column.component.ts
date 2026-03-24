@@ -6,12 +6,12 @@ import { NotificationService } from '../../../../shared/services/notification.se
 import { ColumnForm } from '../../../interfaces/column-form.interface';
 
 @Component({
-  selector: 'app-modal-project',
+  selector: 'board-modal-column',
   imports: [ReactiveFormsModule],
-  templateUrl: './modal-project.component.html',
+  templateUrl: './modal-column.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ModalProjectComponent implements OnInit{
+export class ModalColumnComponent implements OnInit{
   
   fb = inject(FormBuilder);
   activatedRoute = inject(ActivatedRoute);

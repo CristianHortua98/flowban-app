@@ -10,40 +10,40 @@ export const ProjectOwnerGuard: CanMatchFn = async (route, segment) => {
     const router = inject(Router);
     const projectService = inject(ProjectService);
     const isAuthenticated = await firstValueFrom(authService.checkStatus());
-    
-    if(isAuthenticated){
 
-        const idProject = Number(segment[0]?.path);
-
-        try {
-            
-            const project = await firstValueFrom(projectService.getProjectId(idProject));
-            
-            if (!project) {
-                router.navigateByUrl('/projects');
-                return false;
-            }
-
-            if(project.owner.id !== authService.user().id){
-                router.navigateByUrl('/projects');
-                return false;
-            }
-
-            return true;
-
-        }catch(error){
-
-            router.navigateByUrl('/projects');
-            return false;
-            
-        }
-
-    }else{
-
+    if(!isAuthenticated){
         router.navigateByUrl('/auth/login');
         return false;
     }
 
-    return true;
+    const idProject = segment[0]?.path;
+
+    if (idProject === 'new') {
+        return true;
+    }
+
+    const projectId = Number(idProject);
+    if (isNaN(projectId)) {
+        router.navigateByUrl('/projects');
+        return false;
+    }
+
+    try{
+
+        const project = await firstValueFrom(projectService.getProjectId(projectId));
+        
+        if (!project || project.owner.id !== authService.user().id) {
+            router.navigateByUrl('/projects');
+            return false;
+        }
+
+        return true;
+
+    } catch (error) {
+        console.error('Error al verificar el proyecto:', error);
+        router.navigateByUrl('/projects');
+        return false;
+    }
+
 
 }

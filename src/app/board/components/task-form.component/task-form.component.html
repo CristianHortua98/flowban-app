@@ -1,0 +1,11 @@
+<div class="card card-border rounded-md shadow-lg bg-base-100 mb-2">
+    <div class="card-body">
+        <form [formGroup]="taskForm" (ngSubmit)="onSaveTask()">
+            <label class="input">
+                <input type="text" class="grow" placeholder="New Task" formControlName="title"/>
+                <kbd class="kbd kbd-sm">⏎</kbd>
+            </label>
+        </form>
+        <!-- <input type="text" placeholder="New Task" class="input focus:outline-0" /> -->
+    </div>
+</div>
