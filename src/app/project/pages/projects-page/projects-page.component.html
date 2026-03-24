@@ -1,23 +1,46 @@
-<div class="card bg-base-100 shadow-md">
-    <div class="card-body">
-        <div class="grid grid-cols-2">
-            <div>
-                <p class="text-2xl font-bold">My Projects</p>
-            </div>
-            <div class="flex items-center justify-end space-x-2">
-                <a class="btn btn-success text-white" [routerLink]="['/projects', 'new']">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h6l2 2h8q.825 0 1.413.588T22 8v10q0 .825-.587 1.413T20 20zm0-2h16V8h-8.825l-2-2H4zm0 0V6z"/></svg>
-                    Add Project
-                </a>
-            </div>
+<div class="p-6">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6 gap-4">
+        <div>
+            <h1 class="text-3xl font-bold">Mis Proyectos</h1>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
-            @for (project of projectsUserResource.value()?.projects ?? []; track $index) {
-                <div>
-                    <app-card-project [project]="project"></app-card-project>
-                </div>
+        <a class="btn btn-success gap-2" [routerLink]="['/projects', 'new']">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M5 12h14"/>
+            </svg>
+            Nuevo
+        </a>
+    </div>
+    
+    @if (projectsUserResource.isLoading()) {
+        <div class="flex justify-center py-12">
+            <span class="loading loading-spinner loading-lg text-success"></span>
+        </div>
+    } @else {
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            @for (project of projectsUserResource.value()?.projects ?? []; track project.id) {
+                <app-card-project [project]="project"></app-card-project>
             }
         </div>
-        <app-pagination [pages]="projectsUserResource.value()?.pages ?? 0" [currentPage]="paginationService.currentPage()"></app-pagination>
-    </div>
+        
+        @if ((projectsUserResource.value()?.projects?.length ?? 0) === 0) {
+            <div class="card bg-base-100 shadow-sm py-12">
+                <div class="card-body items-center text-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-base-content/30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <h2 class="text-xl font-semibold mt-4">No hay proyectos</h2>
+                    <p class="text-base-content/60">Crea tu primer proyecto</p>
+                    <div class="card-actions mt-4">
+                        <a class="btn btn-success" [routerLink]="['/projects', 'new']">Crear Proyecto</a>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    
+    @if ((projectsUserResource.value()?.pages ?? 0) > 1) {
+        <div class="mt-6">
+            <app-pagination [pages]="projectsUserResource.value()?.pages ?? 0" [currentPage]="paginationService.currentPage()"></app-pagination>
+        </div>
+    }
 </div>

@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ProjectService } from '../../services/project.service';
 import { NotificationService } from '../../../shared/services/notification.service';
 import { Project } from '../../interfaces/project.interface';
 
 @Component({
   selector: 'app-project-form',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './project-form.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
